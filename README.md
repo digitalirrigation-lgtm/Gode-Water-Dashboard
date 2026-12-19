@@ -20,18 +20,18 @@ I extracted and processed all satellite and climate data directly inside Google 
 1. Pull daily rainfall, land cover, and climate data for the Gode Zone boundary in Python using Google Earth Engine.
 2. Group the daily numbers into monthly totals so seasonal patterns are easy to read.
 3. Run the hydrological formulas (SPI-3 for drought, SCS-CN for runoff, and Penman-Monteith for crop water demand).
-4. Save the clean monthly numbers as CSV files and create the final charts in R.
+4. Save the clean monthly numbers and build the final charts in R.
 
 ## Key Results
-![Gode Dashboard](Gode_Final_Combination_Dashboard.png)
+![Gode Dashboard](SPI,SCS,ET.png)
 
 This chart puts the whole water story of Gode Zone into one view from 2021 to 2025. The bars show monthly rainfall and flood runoff, the line tracks crop water demand (ET₀), and the drought index (SPI-3) highlights dry versus wet periods.
 
 ## Files in This Repository
 * Gode_Irrigation_Analysis.ipynb: The Python notebook that connects to Google Earth Engine, pulls the satellite data, and runs the water formulas.
-* Gode_Analysis_Charts.R: The R script that reads the exported data and builds the visual charts.
-* Gode_Monthly_*.csv: Clean monthly tables for rainfall, flood runoff, and evapotranspiration.
-* *.png: Saved images of the drought, flood, ET₀, and combined dashboard charts.
+* GODE.RData: The saved R workspace containing the processed hydrological data and variables.
+* SPI,SCS,ET.png: The combined dashboard chart showing drought (SPI), runoff (SCS), and evapotranspiration (ET₀).
+* LICENSE: Open-source license for this project.
 
 ## Author
 Zedagim Tesfaye Tantu
