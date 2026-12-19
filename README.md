@@ -1,36 +1,39 @@
-# Gode-Water-Dashboard
-# Gode Zone Water Dashboard: Drought, Flood & Evapotranspiration
+# Gode Zone Water Dashboard: Drought, Flood & Evapotranspiration (2021–2025)
 
-## 1. Objective
-This project provides a multi-variable water analysis for the Shabelle (Gode) Zone in the Somali Region of Ethiopia. It calculates historical drought, surface runoff (flood), and crop water demand (evapotranspiration) for the period 2021–2025 to support irrigation and disaster risk planning.
+I built this project to understand five years of water availability, drought, and flood risk (2021–2025) in the Shabelle (Gode) Zone of Ethiopia's Somali Region. Using the Google Earth Engine Python API and R, the pipeline tracks how much rain falls, how much water runs off the land, and how much water crops need. The goal is to provide clear, practical numbers that help with local irrigation planning and early flood or drought warnings.
 
-## 2. Study Area
-- **Country:** Ethiopia
-- **Region:** Somali
-- **Zone:** Shabelle (Gode)
-- **Area:** ~34,005 km²
+## Study Area
+* Country: Ethiopia
+* Region: Somali Region
+* Zone: Shabelle (Gode)
+* Total Area: ~34,005 km²
+* Time Period: 2021–2025 (compared against a 30-year historical baseline from 1991–2020)
 
-## 3. Data & Methods
-All data was extracted using the Google Earth Engine Python API.
-- **Drought:** Standardized Precipitation Index (SPI-3) using CHIRPS daily rainfall and a 30-year baseline (1991–2020).
-- **Flood (Runoff):** SCS Curve Number (SCS-CN) method, combining CHIRPS rainfall with ESA WorldCover land cover data.
-- **Evapotranspiration (ET₀):** FAO-56 Penman-Monteith equation using ERA5-Land climate data (temperature, wind, radiation).
+## Data and Methods
+I extracted and processed all satellite and climate data directly inside Google Earth Engine:
 
-## 4. Workflow
-1. Extracted daily datasets from Earth Engine for 2021–2025.
-2. Aggregated daily data to monthly totals.
-3. Applied scientific formulas (Gamma distribution for SPI, SCS-CN for runoff, and Penman-Monteith for ET).
-4. Exported results to CSV and generated professional visualizations in R.
+* Drought (SPI-3): I calculated the 3-month Standardized Precipitation Index using CHIRPS daily rainfall data. By comparing 2021–2025 against the 1991–2020 baseline, this shows when dry spells started, how severe they became, and when the region recovered.
+* Flood and Surface Runoff (SCS-CN): I estimated monthly surface runoff using the SCS Curve Number method, combining CHIRPS daily rainfall with 10-meter ESA WorldCover land cover maps to see how different soils and surfaces respond to heavy rain.
+* Crop Water Demand (ET₀): I calculated reference evapotranspiration using the FAO-56 Penman-Monteith equation and ERA5-Land climate data (temperature, wind speed, solar radiation, and humidity).
 
-## 5. Key Results (Combination Chart)
+## How It Works
+1. Pull daily rainfall, land cover, and climate data for the Gode Zone boundary in Python using Google Earth Engine.
+2. Group the daily numbers into monthly totals so seasonal patterns are easy to read.
+3. Run the hydrological formulas (SPI-3 for drought, SCS-CN for runoff, and Penman-Monteith for crop water demand).
+4. Save the clean monthly numbers as CSV files and create the final charts in R.
+
+## Key Results
 ![Gode Dashboard](Gode_Final_Combination_Dashboard.png)
-*The dashboard combines rainfall and flood runoff (bars) with crop water demand (ET0) and drought severity (SPI) to show the full water balance of the zone.*
 
-## 6. Repository Contents
-- `Gode_Irrigation_Analysis.ipynb`: Google Earth Engine Python code.
-- `Gode_Analysis_Charts.R`: R code for visualization.
-- `Gode_Monthly_*.csv`: Exported raw data (Rainfall, Flood, ET).
-- `*.png`: Generated charts (Drought, Flood, ET, Dashboard).
+This chart puts the whole water story of Gode Zone into one view from 2021 to 2025. The bars show monthly rainfall and flood runoff, the line tracks crop water demand (ET₀), and the drought index (SPI-3) highlights dry versus wet periods.
 
-## 7. Author
-[Your Name]
+## Files in This Repository
+* Gode_Irrigation_Analysis.ipynb: The Python notebook that connects to Google Earth Engine, pulls the satellite data, and runs the water formulas.
+* Gode_Analysis_Charts.R: The R script that reads the exported data and builds the visual charts.
+* Gode_Monthly_*.csv: Clean monthly tables for rainfall, flood runoff, and evapotranspiration.
+* *.png: Saved images of the drought, flood, ET₀, and combined dashboard charts.
+
+## Author
+Zedagim Tesfaye Tantu
+Water Resources and Irrigation Engineer
+Jigjiga, Ethiopia | zedagim100@gmail.com
